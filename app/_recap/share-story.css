@@ -1,0 +1,61 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #0009;
+  backdrop-filter: blur(12px);
+}
+.panel {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 480px);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 28px;
+  background: #151515;
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+}
+.close {
+  position: absolute;
+  right: 22px;
+  top: 24px;
+}
+.panel h2 {
+  font-size: 28px;
+  margin-top: 0;
+}
+.panel p {
+  color: #bbb;
+  margin-bottom: 20px;
+}
+.panel label {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #333;
+  cursor: pointer;
+}
+.panel input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--blue);
+}
+.preview {
+  white-space: pre-line;
+  background: #090909;
+  padding: 16px;
+  border-radius: 10px;
+}
+.panel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.panel span {
+  margin-left: 12px;
+}

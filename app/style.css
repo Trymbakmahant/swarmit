@@ -1,0 +1,155 @@
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/archivo/standard.css";
+@import "./_recap/cover.css";
+@import "./_recap/chapters.css";
+@import "./_recap/share-story.css";
+
+:root {
+  color-scheme: dark;
+  --blue: #008cff;
+  --display: "Archivo Variable", sans-serif;
+  --ink: #0d0d0e;
+}
+* {
+  box-sizing: border-box;
+}
+:where(body, h1, h2, p, figure) {
+  margin: 0;
+}
+body {
+  background: var(--ink);
+  color: white;
+  font:
+    500 16px "DM Sans Variable",
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+button:hover {
+  filter: brightness(1.18);
+}
+button:focus-visible {
+  outline: 3px solid #ffca38;
+  outline-offset: 3px;
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  padding: 2vw 2.4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.brand,
+nav,
+.primary,
+.action {
+  background: #080808d9;
+  border: 1px solid #ffffff20;
+  border-radius: 10px;
+  padding: 0 16px;
+  height: 44px;
+  font-weight: 600;
+  backdrop-filter: blur(18px);
+}
+.brand svg {
+  width: 21px;
+}
+.primary {
+  background: linear-gradient(120deg, #16baff, var(--blue));
+  box-shadow:
+    inset 0 1px #ffffff38,
+    0 3px 16px #0077ff38;
+  text-shadow: 0 1px 3px #0368af66;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
+nav span {
+  margin-right: 15px;
+}
+nav button {
+  height: 100%;
+  padding: 0 4px;
+}
+nav button::after {
+  content: "";
+  background: #555;
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  transition: 0.35s;
+}
+nav button:hover::after {
+  background: #999;
+}
+nav button[aria-current]::after {
+  width: 32px;
+  background: white;
+}
+main {
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+section {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: clip;
+}
+@media (max-width: 740px) {
+  header {
+    padding: 15px;
+    font-size: 13px;
+  }
+  .brand,
+  .primary {
+    padding: 0 10px;
+    height: 40px;
+  }
+  nav {
+    top: 66px;
+    height: 34px;
+    font-size: 12px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

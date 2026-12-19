@@ -1,0 +1,266 @@
+.cover {
+  height: 100%;
+  isolation: isolate;
+  background: linear-gradient(#030303, #111);
+}
+.collage {
+  position: absolute;
+  inset: 0;
+  animation: enter 0.95s ease-out;
+}
+.tile {
+  position: absolute;
+  width: 21vw;
+  aspect-ratio: 1.65;
+  border-radius: 0.7vw;
+  overflow: hidden;
+  box-shadow: 0 14px 50px #0006;
+  animation: float 8s ease-in-out infinite alternate;
+}
+.tile:nth-child(even) {
+  animation-delay: -5s;
+  animation-duration: 6s;
+}
+.tile:nth-child(3n) {
+  animation-delay: -2s;
+  animation-direction: alternate-reverse;
+}
+.city {
+  background: url(/city.jpg) center/cover;
+  top: -14%;
+  left: 25%;
+  width: 18vw;
+}
+.concert {
+  background: url(/concert.jpg) center/cover;
+  right: -6%;
+  top: 24%;
+  width: 19vw;
+}
+.alps {
+  background: url(/alps.jpg) center/cover;
+  top: 14%;
+  left: 49%;
+  width: 24vw;
+  display: grid;
+  place-items: center;
+}
+.alps em {
+  font:
+    italic 5.3vw/0.8 Georgia,
+    serif;
+  letter-spacing: -0.09em;
+  transform: translate(10%, -25%) rotate(-8deg);
+  text-shadow: 0 2px 15px #10244480;
+}
+.office {
+  background: url(/office.jpg) center/cover;
+  bottom: -9%;
+  left: 23%;
+  width: 17vw;
+}
+.run {
+  background: url(/run.jpg) center/cover;
+  bottom: 14%;
+  left: -7%;
+  width: 18vw;
+}
+.record {
+  left: -3%;
+  top: 19%;
+  background: linear-gradient(
+    125deg,
+    #3423ff,
+    #9f95ff 39%,
+    #ffb1e2 65%,
+    #fff0b5
+  );
+  display: grid;
+  place-items: center;
+}
+.record i {
+  width: 53%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 2px 7px 9px #28134470;
+  background:
+    radial-gradient(circle, #111 2%, #ff562b 2.5% 26%, transparent 27%),
+    repeating-radial-gradient(circle, transparent 0 2px, #ffffff15 3px),
+    conic-gradient(
+      #080808,
+      #555 11%,
+      #111 18%,
+      #000 50%,
+      #595959 61%,
+      #111 68%,
+      black
+    );
+}
+.poster {
+  left: 40%;
+  top: 29%;
+  width: 17vw;
+  color: #181016;
+  background: #ff5426;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  transform: rotate(-5deg);
+}
+.poster svg {
+  width: 32%;
+}
+.poster b {
+  font: 900 2.55vw/0.8 var(--display);
+  letter-spacing: -0.08em;
+}
+.art {
+  left: 14%;
+  top: 48%;
+  width: 23vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1234fa;
+}
+.art i {
+  width: 36%;
+  flex-shrink: 0;
+  height: 140%;
+  border-radius: 50%;
+  transform: rotate(36deg);
+  background: linear-gradient(
+    120deg,
+    #0b13ed 8%,
+    #28dfff 33%,
+    #dbff00 48%,
+    #ff78c7 60%,
+    #321bef 76%
+  );
+}
+.spectrum {
+  right: -2%;
+  bottom: -3%;
+  background: repeating-radial-gradient(
+    ellipse at 10% 0%,
+    #1313e5 7%,
+    #060614 23%,
+    #03ebff 37%,
+    #ffcaff 45%,
+    #ff4b10 50%,
+    #160014 57%
+  );
+}
+h1 {
+  position: absolute;
+  width: 97%;
+  bottom: 10%;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  animation: enter 0.7s ease-out;
+}
+h1 svg {
+  display: block;
+  fill: white;
+}
+.hint {
+  position: absolute;
+  bottom: 3%;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px black;
+}
+kbd {
+  border-radius: 5px;
+  padding: 4px;
+  border: 1px solid #ffffff38;
+  display: flex;
+  background: #171717;
+}
+.hint span {
+  margin-left: 6px;
+}
+.hint span:last-child {
+  display: none;
+}
+@keyframes float {
+  from {
+    translate: 0 -1.4vh;
+  }
+  to {
+    translate: 0 1.4vh;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 5vh;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .tile {
+    width: 37vw;
+    border-radius: 8px;
+  }
+  .city {
+    left: 26%;
+    top: -5%;
+  }
+  .record {
+    left: -10%;
+    top: 23%;
+  }
+  .alps {
+    top: 17%;
+    left: 55%;
+    width: 46vw;
+  }
+  .alps em {
+    font-size: 11vw;
+    transform: rotate(-8deg);
+  }
+  .poster {
+    top: 32%;
+    left: 34%;
+    width: 34vw;
+  }
+  .poster b {
+    font-size: 5vw;
+  }
+  .concert {
+    top: 43%;
+    right: -12%;
+  }
+  h1 {
+    bottom: 31%;
+  }
+  .art {
+    top: 52%;
+    left: 8%;
+  }
+  .run {
+    bottom: 13%;
+    left: -12%;
+  }
+  .office {
+    bottom: -5%;
+    left: 72%;
+  }
+  .spectrum {
+    right: -6%;
+    bottom: 23%;
+  }
+}
+@media (max-width: 740px) {
+  .hint kbd,
+  .hint span:not(:last-child) {
+    display: none;
+  }
+  .hint span:last-child {
+    display: block;
+  }
+}

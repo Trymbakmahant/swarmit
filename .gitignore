@@ -1,0 +1,16 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+.vercel/
+out/
+coverage/
+*.log
+
+# Local challenge brief, design reference and planning notes
+/DSC_0346.mp4
+/image.png
+/plan.md
