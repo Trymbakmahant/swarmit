@@ -1,5 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { Spark } from "./cover";
 import { ShareStory } from "./share-story";
@@ -46,7 +47,12 @@ export function Recap({
             />
           ))}
         </nav>
-        <ShareStory plan={plan} />
+        <div className="recap-actions">
+          <Link href="/login" prefetch={false}>
+            My account
+          </Link>
+          <ShareStory plan={plan} />
+        </div>
       </header>
       <main ref={main}>
         <section className="cover">

@@ -3,6 +3,7 @@
 @import "./_recap/cover.css";
 @import "./_recap/chapters.css";
 @import "./_recap/share-story.css";
+@import "./account.css";
 
 :root {
   color-scheme: dark;

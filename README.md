@@ -4,7 +4,7 @@ A PromptWars warm-up prototype of a year in review you can correct. Explore a fi
 
 ## Run locally
 
-Use Node.js 22.12+ and npm. No account, environment file, API key or database is required.
+Use Node.js 22.12+ and npm. The public sample works without an account or environment file.
 
 ```sh
 npm ci
@@ -20,7 +20,17 @@ Open <http://localhost:3000>. Scroll, swipe, use the chapter buttons or press th
 3. Open **Share story**. Select only the goal and copy the preview. The app never publishes a link.
 4. Reopen sharing to verify selections reset. Return to **Turning point** to undo the correction.
 
-This version uses fixed sample data and a predefined correction, not live AI analysis. Refreshing resets the session. Sign-in, data import, GitHub sync and persistence are outside this prototype.
+The recap uses fixed sample data and a predefined correction, not live AI analysis. Refreshing resets the sample. Google sign-in and display names are backed by Supabase; recap persistence, data import and GitHub sync are not implemented.
+
+## Google sign-in
+
+1. Apply the migration in `supabase/migrations/` once to a new Supabase project. It gives authenticated users access only to their own profile.
+2. Create a Google OAuth web client. Add your app origin under JavaScript origins and the exact callback from Supabase (`https://<project-ref>.supabase.co/auth/v1/callback`) under authorized redirect URIs.
+3. In Supabase Authentication, enable **Google**, enter the Google client ID and secret, and save. Keep those credentials out of the Next.js environment. If Google's consent screen is in testing, add your test users.
+4. Set Supabase's Site URL to your production origin. Allow `http://localhost:3000/auth/callback` and `https://<production-domain>/auth/callback` as redirect URLs. Use the actual port and hostname you open in the browser.
+5. Set the two public variables in `.env.example` in `.env.local` and your deployment environment. Restart or rebuild after changes. Use the publishable key, never a service role key.
+
+Open **My account** on the sample, continue with Google, save a display name and reload `/dashboard`. Sign out and confirm `/dashboard` redirects to `/login`. The first save creates the profile; later saves update it.
 
 ## Development
 

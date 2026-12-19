@@ -152,7 +152,7 @@
     #160014 57%
   );
 }
-h1 {
+.cover h1 {
   position: absolute;
   width: 97%;
   bottom: 10%;
@@ -160,7 +160,7 @@ h1 {
   pointer-events: none;
   animation: enter 0.7s ease-out;
 }
-h1 svg {
+.cover h1 svg {
   display: block;
   fill: white;
 }
@@ -235,7 +235,7 @@ kbd {
     top: 43%;
     right: -12%;
   }
-  h1 {
+  .cover h1 {
     bottom: 31%;
   }
   .art {
